@@ -1,6 +1,6 @@
 # tempo-editorial backup
 
-Taken from the current Vercel production deployment (`dpl_AJmGEqJeva9MPJ7essU4RZcztxdH`). 16 of 18 source files were SHA-1 verified against the deployment file uids. All 14 files under `src/public/` (including the #demo-video walkthrough) are byte-identical to https://tempo-editorial.vercel.app/. Two source-only files could not be retrieved in full because the Vercel connector's `get_deployment_file_contents` response is truncated; their paths and uids are listed below so they can be re-downloaded later.
+Taken from the current Vercel production deployment (`dpl_AJmGEqJeva9MPJ7essU4RZcztxdH`). 17 of 18 source files were SHA-1 verified against the deployment file uids. All 14 files under `src/public/` (including the #demo-video walkthrough) are byte-identical to https://tempo-editorial.vercel.app/. `src/api/contact.js` was recovered from the Vercel Source tab on 2026-12-01 and verified by SHA-1. `src/package-lock.json` could not be retrieved in full because the Vercel connector's `get_deployment_file_contents` response is truncated; its path and uid are listed below so it can be re-downloaded later.
 
 ## Vercel
 
@@ -27,9 +27,10 @@ Previous production deployment (also a rollback candidate): `dpl_6MGaBZxPiHqavrd
 
 ## Missing source files (MCP truncation)
 
-These were present on the production deployment but could not be saved byte-for-byte. Do not treat a regenerated `package-lock.json` as a substitute; a fresh `npm install --package-lock-only` produced a same-size lockfile with the same 1,500-byte prefix, but a different SHA-1 (`8c87723b4b64a414e3e55ea4927ce3acf54e2bbf`).
+`src/api/contact.js` was recovered from the Vercel Source tab on 2026-12-01 and verified by SHA-1 (`375c70ce4e2c733a7919e42d711b9eef2db4ed2d`).
 
-- `src/api/contact.js` `375c70ce4e2c733a7919e42d711b9eef2db4ed2d` (serverless contact handler using `@vercel/blob`; estimated ~3,156 bytes)
+`src/package-lock.json` was present on the production deployment but could not be saved byte-for-byte. Do not treat a regenerated `package-lock.json` as a substitute; a fresh `npm install --package-lock-only` produced a same-size lockfile with the same 1,500-byte prefix, but a different SHA-1 (`8c87723b4b64a414e3e55ea4927ce3acf54e2bbf`).
+
 - `src/package-lock.json` `e35291b4a90cf4afc4d4b7532d7c1006ebbb107d` (estimated ~12,813 bytes)
 
 The deployment file tree also listed a compiled lambda `out/api/contact`, which is build output and was not included.
@@ -39,7 +40,7 @@ The deployment file tree also listed a compiled lambda `out/api/contact`, which 
 - `src/vercel.json` `ba9c21d1fb70dd74a048b0b85d9530c382abde74`
 - `src/package.json` `c86c61663a74b9a488d247b8a9dd730e940e970b`
 - `src/package-lock.json` `e35291b4a90cf4afc4d4b7532d7c1006ebbb107d` **MISSING from this backup**
-- `src/api/contact.js` `375c70ce4e2c733a7919e42d711b9eef2db4ed2d` **MISSING from this backup**
+- `src/api/contact.js` `375c70ce4e2c733a7919e42d711b9eef2db4ed2d` recovered from the Vercel Source tab on 2026-12-01 and verified by SHA-1
 - `src/public/index.html` `048e011580f6b5d25ab4956db2f176c87dfa977f`
 - `src/public/styles.css` `d5d50da51b3a9be669117fbf4cd933489c139ad1`
 - `src/public/tempo.js` `82f3c8fe059a2d51d36c7fa4d4614069de6b37fd`
