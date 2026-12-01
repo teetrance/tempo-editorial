@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See how your business is doing, understand what changed, and give your team a clear next step.">
+  <meta name="theme-color" content="#110c1c">
+  <title>Tempo — Your business, in sync.</title>
+  <link rel="icon" href="assets/tempo-icon.png" type="image/png">
+  <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="tempo.js" defer></script>
+  <script src="inventory.js" defer></script>
+  <script src="financials.js" defer></script>
+  <script src="contact.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="opening" id="top">
+    <header class="header shell">
+      <a class="logo" href="#top"><img src="assets/wordmark-dark.png" alt="Tempo home" width="380" height="90"></a>
+      <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#demo">Use cases</a>
+      </nav>
+      <a class="header-demo" href="#contact">Contact us</a>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-grid"></div>
+          <div class="orbit"></div>
+          <div class="cross cross-top"></div>
+          <div class="cross cross-bottom"></div>
+          <img src="assets/wave.webp" width="1500" height="319" alt="" fetchpriority="high">
+        </div>
+        <div class="shell hero-content">
+          <p class="label hero-label"><span class="pulse" aria-hidden="true"></span>Business intelligence</p>
+          <h1 id="hero-title">Your business,<br><em>in sync.</em></h1>
+          <div class="hero-bottom">
+            <div class="hero-summary">
+              <p>See how your business is doing, understand what changed, and give your team a clear next step.</p>
+              <p class="subscriber-note">Tempo subscribers include franchisees of <strong>Pokeworks</strong> and <strong>Kung Fu Tea</strong>.</p>
+            </div>
+            <a class="button" href="#demo-video">Watch the 10-second demo</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="overview" id="overview" aria-labelledby="overview-title">
+        <div class="shell overview-layout">
+          <div class="overview-copy">
+            <p class="label">The overview</p>
+            <h2 id="overview-title">A shared view of <em>what’s happening.</em></h2>
+            <dl>
+              <div><dt>See the whole picture</dt><dd>Look at sales, operations, and financial performance together so everyone starts with the same numbers.</dd></div>
+              <div><dt>Find what changed</dt><dd>Compare locations, channels, or time periods to see where a shift started.</dd></div>
+              <div><dt>Know where to focus</dt><dd>Turn a broad question into a follow-up, from checking a single location to investigating a change in costs.</dd></div>
+            </dl>
+          </div>
+          <figure class="performance">
+            <figcaption class="performance-head"><span>Performance overview</span><span>Sample data</span></figcaption>
+            <div class="performance-measure">
+              <div><span>Revenue · Last 30 days</span><strong>$128.4k</strong></div>
+              <div class="trend">+12.4%</div>
+            </div>
+            <div class="chart-wrap">
+              <div class="chart-scale" aria-hidden="true"><span>$40k</span><span>$30k</span><span>$20k</span><span>$10k</span></div>
+              <canvas class="line-chart" id="hero-chart" role="img" aria-label="Sample chart showing revenue rising over 30 days"></canvas>
+            </div>
+            <div class="chart-labels" aria-hidden="true"><span>Jun 1</span><span>Jun 8</span><span>Jun 15</span><span>Jun 22</span><span>Jun 30</span></div>
+            <div class="insight"><strong>What changed?</strong><p>In-store sales made up the largest share of this month’s revenue.</p></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="demo-video" id="demo-video" aria-labelledby="demo-video-title">
+        <div class="shell demo-video-layout">
+          <div class="demo-video-heading">
+            <div>
+              <p class="label">Product walkthrough</p>
+              <h2 id="demo-video-title">See Tempo <em>in action.</em></h2>
+            </div>
+            <p id="demo-video-description">A quick look at sales, labor, operations, and ingredient costs in one workspace.</p>
+          </div>
+          <figure class="demo-video-frame">
+            <video controls playsinline preload="none" width="1280" height="720"
+              poster="assets/tempo-product-walkthrough-poster.webp" aria-label="Ten-second Tempo product walkthrough"
+              aria-describedby="demo-video-description">
+              <source src="assets/tempo-product-walkthrough.mp4" type="video/mp4">
+              <a href="assets/tempo-product-walkthrough.mp4">Open the Tempo walkthrough video</a>
+            </video>
+          </figure>
+          <a class="demo-video-next" href="#demo">Try the interactive examples</a>
+        </div>
+      </section>
+
+      <section class="use-cases" id="demo" aria-labelledby="uses-title">
+        <div class="shell">
+          <div class="demo-intro">
+            <div><p class="label">Interactive demo</p><h2 id="uses-title">Start with <em>a question.</em></h2></div>
+            <p>Follow the numbers behind three everyday business decisions.</p>
+          </div>
+          <div class="demo">
+            <div class="tabs" role="tablist" aria-label="Choose a scenario">
+              <button type="button" role="tab" id="tab-sales" aria-selected="true" aria-controls="scenario" data-scenario="sales">Sales performance</button>
+              <button type="button" role="tab" id="tab-operations" aria-selected="false" aria-controls="scenario" tabindex="-1" data-scenario="operations">Multi-location operations</button>
+              <button type="button" role="tab" id="tab-finance" aria-selected="false" aria-controls="scenario" tabindex="-1" data-scenario="finance">Finance and margins</button>
+            </div>
+            <div class="scenario" id="scenario" role="tabpanel" aria-labelledby="tab-sales" tabindex="0">
+              <div class="scenario-copy">
+                <h3 id="scenario-question">Which channels bring in the most revenue?</h3>
+                <p id="scenario-answer">In-store sales lead this month. Compare orders through your own app with sales through third-party delivery platforms to see how much revenue comes from each.</p>
+              </div>
+              <div class="scenario-chart">
+                <div class="scenario-chart-title" id="scenario-metric">Revenue by channel</div>
+                <div id="scenario-bars">
+                  <div class="bar-row"><span>In Store</span><div class="bar-track" aria-hidden="true"><i style="--size:90%"></i></div><strong>$58.4k</strong></div>
+              <div class="bar-row"><span>App Sales</span><div class="bar-track" aria-hidden="true"><i style="--size:53%"></i></div><strong>$34.2k</strong></div>
+              <div class="bar-row"><span>Catering</span><div class="bar-track" aria-hidden="true"><i style="--size:21%"></i></div><strong>$13.6k</strong></div>
+              <div class="bar-row"><span>3P Platforms</span><div class="bar-track" aria-hidden="true"><i style="--size:34%"></i></div><strong>$22.2k</strong></div>
+            </div>
+                <span class="scenario-sample">Sample data</span>
+              </div>
+            </div>
+          </div>
+
+          <section class="inventory" id="inventory" aria-labelledby="inventory-title">
+            <div class="inventory-intro">
+              <div>
+                <p class="label">Inventory demo</p>
+                <h3 id="inventory-title">What does one item <em>cost?</em></h3>
+              </div>
+              <p id="inventory-description">Choose a menu item or service to see what goes into its per-unit cost. All prices are illustrative.</p>
+            </div>
+            <div class="inventory-sheet">
+              <div class="inventory-summary">
+                <label for="inventory-item">Item or service</label>
+                <select id="inventory-item" aria-describedby="inventory-description" disabled>
+                  <option value="salmon">Salmon Bowl – Large</option>
+                  <option value="boba">Boba Milk Tea – Large</option>
+                  <option value="manicure">Full Manicure</option>
+                </select>
+                <dl class="inventory-total">
+                  <dt id="inventory-total-label">Ingredient COGS per bowl</dt>
+                  <dd id="inventory-total-cost">$5.70</dd>
+                </dl>
+                <p id="inventory-note">Ingredient costs for one bowl. Labor and overhead are excluded.</p>
+              </div>
+              <div class="inventory-breakdown">
+                <table>
+                  <thead>
+                    <tr><th scope="col" id="inventory-component-label">Ingredient</th><th scope="col" id="inventory-cost-label">Cost per bowl</th></tr>
+                  </thead>
+                  <tbody id="inventory-rows">
+                    <tr><th scope="row">Rice</th><td>$0.60</td></tr>
+                    <tr><th scope="row">Salmon</th><td>$4.10</td></tr>
+                    <tr><th scope="row">Sauce</th><td>$0.40</td></tr>
+                    <tr><th scope="row">Other (toppings)</th><td>$0.60</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p id="inventory-announcement" class="visually-hidden" role="status"></p>
+          </section>
+
+          <section class="financials" id="financials" aria-labelledby="financials-title">
+            <div class="financials-intro">
+              <div>
+                <p class="label">Financial overview</p>
+                <h3 id="financials-title">See the <em>full picture.</em></h3>
+              </div>
+              <p>See what you earned, where it went, and what stayed with the business.</p>
+            </div>
+            <div class="financials-panel">
+              <div class="financials-overview">
+                <h4>Full-year totals</h4>
+                <p>Illustrative data · January–December</p>
+              </div>
+              <dl class="financials-totals" id="year-totals"></dl>
+              <p id="financials-guide">Each bar shows total monthly sales. Select a month to see the breakdown.</p>
+              <noscript><p>Enable JavaScript to explore the monthly chart.</p></noscript>
+              <div class="financials-chart" role="group" aria-label="Monthly sales by cost and profit" aria-describedby="financials-guide" hidden>
+                <div class="financials-axis" aria-hidden="true"><span>$160k</span><span>$120k</span><span>$80k</span><span>$40k</span><span>$0</span></div>
+                <div class="financials-chart-scroll">
+                  <div class="financials-columns" id="financials-columns"></div>
+                </div>
+              </div>
+              <div class="financials-month" id="financials-month" aria-live="polite" aria-atomic="true" hidden>
+                <div>
+                  <h4 id="financials-month-label"></h4>
+                  <p id="financials-margin"></p>
+                </div>
+                <dl class="financials-totals" id="month-totals"></dl>
+              </div>
+              <p class="financials-footnote">Operating profit is what’s left after cost of goods sold (COGS), labor, and other operating costs like rent and utilities.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="shell contact-layout">
+          <div class="contact-copy">
+            <p class="label">Contact us</p>
+            <h2 id="contact-title">Let’s <em>talk.</em></h2>
+            <p>Have a question about Tempo or want to see how it could work for your business? Tell us a little about your team.</p>
+          </div>
+          <form class="contact-form" action="/api/contact" method="post">
+            <div class="contact-fields">
+              <label>Full name<input name="name" autocomplete="name" maxlength="120" required></label>
+              <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+              <label>Company<input name="company" autocomplete="organization" maxlength="150" required></label>
+              <label>Industry <span>(optional)</span>
+                <select name="industry">
+                  <option value="">Select an industry</option>
+                  <option>Food &amp; Beverage</option>
+                  <option>Beauty</option>
+                  <option>Manufacturing</option>
+                  <option>Retail</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label class="contact-message">How can we help? <span>(optional)</span><textarea name="message" rows="4" maxlength="2000"></textarea></label>
+              <div class="contact-trap" hidden><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            </div>
+            <div class="contact-actions">
+              <button class="button" type="submit">Send message</button>
+              <p class="contact-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="shell about-layout">
+          <div>
+            <p class="label">About Tempo</p>
+            <h2 id="about-title">Built for business owners <em>by business owners</em></h2>
+          </div>
+          <p>Tempo started with a franchise owner who was tired of pulling sales, inventory, and cost reports from different systems just to see how the business was doing. They built Tempo themselves to bring those numbers together. That clearer picture helped them grow the business, and it’s what Tempo is built to give other operators as they grow.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="logo" href="#top"><img src="assets/wordmark-dark.png" alt="Tempo home" width="380" height="90" loading="lazy"></a>
+      <p>Your business, in sync.</p>
+      <a class="back" href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
